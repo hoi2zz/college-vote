@@ -10,5 +10,16 @@ service cloud.firestore {
  && ((request.resource.data.admin == true && request.resource.data.code == get(/databases/$(database)/documents/settings/access).data.adminCode) || (request.resource.data.admin == false && request.resource.data.code == get(/databases/$(database)/documents/settings/access).data.entryCode));}
  match /settings/meeting {allow read: if member(); allow write: if admin();}
  match /ballots/{uid} {allow read: if member(); allow create,update: if member() && request.auth.uid == uid && get(/databases/$(database)/documents/settings/meeting).data.closed == false && request.resource.data.keys().hasOnly(['name','answers']) && request.resource.data.name == get(/databases/$(database)/documents/members/$(uid)).data.name && request.resource.data.answers is map && request.resource.data.answers.size() <= 60; allow delete: if false;}
+ match /consensusPlans/{agenda} {
+ allow read: if member();
+ allow create, update: if admin() && agenda.matches('^([1-9]|1[0-6])$') && request.resource.data.keys().hasOnly(['text','note','hold','rev','recorded']) && request.resource.data.text is string && request.resource.data.text.size() <= 12000 && request.resource.data.note is string && request.resource.data.note.size() <= 12000 && request.resource.data.hold is bool && request.resource.data.rev is int && request.resource.data.rev >= 0 && request.resource.data.recorded is map && request.resource.data.recorded.size() <= 5;
+ allow delete: if false;
+ }
+ match /consensusReviews/{id} {
+ allow read: if member();
+ allow create, update: if member() && request.resource.data.keys().hasOnly(['name','uid','agenda','rev','choice','reason','alternative']) && request.resource.data.uid == request.auth.uid && request.resource.data.name == get(/databases/$(database)/documents/members/$(request.auth.uid)).data.name && request.resource.data.agenda is string && request.resource.data.agenda.matches('^([1-9]|1[0-6])$') && id == request.auth.uid + '_' + request.resource.data.agenda && request.resource.data.rev is int && request.resource.data.rev == (exists(/databases/$(database)/documents/consensusPlans/$(request.resource.data.agenda)) ? get(/databases/$(database)/documents/consensusPlans/$(request.resource.data.agenda)).data.rev : 0) && request.resource.data.choice in ['동의','조건부 동의','반대','위임','미응답'] && request.resource.data.reason is string && request.resource.data.reason.size() <= 8000 && request.resource.data.alternative is string && request.resource.data.alternative.size() <= 8000;
+ allow delete: if false;
+ }
+
  }
 }
