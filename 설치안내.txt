@@ -1,0 +1,5 @@
+1. Firestore 규칙 탭에 firestore.rules 전체 붙여넣고 게시.
+2. settings 컬렉션에 meeting 문서 생성: closed (boolean) false. 기존 access 문서 유지.
+3. GitHub 저장소 루트에 index.html, app.js, firebase-config.js 업로드. Pages main / root 배포.
+4. 관리자 번호로 입장 후 다른 기기에서 회원 번호 테스트. 틀린 번호 접근 거부 확인.
+주의: 익명 UID는 브라우저별이며 로그아웃/데이터 삭제 후 새 UID가 생겨 중복 투표 가능. 회의 중 로그아웃하지 말 것. 회원 이름 도용 및 인증번호 추측 시도 제한은 미구현. 인증번호 문서는 클라이언트 읽기 금지. 실제 Firebase 테스트 미실시.

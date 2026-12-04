@@ -1,0 +1,1 @@
+export const firebaseConfig = {apiKey:"AIzaSyBDhcXQFUfot3isqoCs-Uy0My42CNZ0fuc",authDomain:"college-vote-efc66.firebaseapp.com",projectId:"college-vote-efc66",storageBucket:"college-vote-efc66.firebasestorage.app",messagingSenderId:"631352172309",appId:"1:631352172309:web:fa726bfab6594e9c8dd31c"};
